@@ -12,8 +12,9 @@ decisions that mattered, how it was tested, and what is still not done.
 
 ## How they fit together
 
-The two plugins came first (2025 to 2026), for a cashier app built with Ionic and Capacitor. They
-had no automated tests and no answer for a payment whose outcome is unknown.
+The two plugins came first (2025 to 2026), for a cashier app built with Ionic and Capacitor. Both
+were tested on the real terminal setup and worked: card payments over USB, and receipt printing.
+They had no automated tests, though, and no answer for a payment whose outcome is unknown.
 
 The diagnostics app and the bridge (November 2026) took the payment work further. Both follow the
 same rules: a payment is never sent twice, an unclear outcome blocks new payments until a person

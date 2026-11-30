@@ -8,7 +8,7 @@ item tables, images, QR codes and barcodes, with an Arabic mode.**
 | Role | Design, implementation |
 | When | August 2025 to July 2026, in short bursts (11 commits) |
 | Stack | Capacitor 7, TypeScript, Java 17 (Android), the printer vendor's Android SDK (from a local Maven repository) |
-| Status | Android prototype; iOS is a stub. No automated tests |
+| Status | **Tested on the real terminal setup: printing succeeded.** Android only (iOS is a stub). No automated tests |
 | Code | Private (company work) |
 
 ## The problem
@@ -173,11 +173,19 @@ the library it produces would not contain the vendor's classes. The build theref
   receipt layout to the app.
 - **Keep the vendor's SDK out of the repository**, with a build check that says what is missing.
 
+## Results
+
+- **Tested on the real terminal setup, and it worked.** The cashier app printed receipts through
+  this plugin on the real hardware.
+- It worked alongside the [card payment plugin](capacitor-card-payment-plugin.md), which took
+  payments on the same terminal setup.
+
 ## Looking back
 
-- **No automated tests**, and no contract check: the TypeScript API declares a few methods the
-  Android side never implemented (listing devices, connecting by path, disconnecting). My later
-  Capacitor plugin tests its TypeScript contract against both native implementations to catch this.
+- **No automated tests** (it was tested by hand on the real hardware), and no contract check: the
+  TypeScript API declares a few methods the Android side never implemented (listing devices,
+  connecting by path, disconnecting). My later Capacitor plugin tests its TypeScript contract
+  against both native implementations to catch this.
 - **The table call cuts the paper.** That ties a layout decision to the plugin: nothing can follow a
   table on the same receipt. Feed and cut belong to the app.
 - **One shared connection** is held in a static field for the app's lifetime. A newer design would

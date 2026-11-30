@@ -8,7 +8,7 @@ terminal, either through the terminal vendor's payment app or directly over USB 
 | Role | Design, implementation |
 | When | April 2025 to May 2026, in short bursts (11 commits) |
 | Stack | Capacitor 7, TypeScript, Java 17 (Android), the terminal vendor's Java SDK, usb-serial-for-android, Gson |
-| Status | Android only (iOS is a stub). The USB route is used by an Android cashier app. No automated tests |
+| Status | **Tested on the real card terminal: payments over USB succeeded.** Android only (iOS is a stub). No automated tests |
 | Code | Private (company work) |
 
 ## The problem
@@ -186,8 +186,9 @@ truncated or empty reply cannot pass as an approval.
 
 ## Results
 
-- Its USB route, used from an Android cashier app, is the only setup in this body of work that has
-  run against the real terminal so far.
+- **Tested on the real card terminal, and it worked.** Payments over the USB route succeeded from
+  the Android cashier app. It is the payment integration in this body of work proven on the real
+  terminal; the bridge and the diagnostics app have so far run against a simulator and an emulator.
 - Its serial setup became the reference for the later
   [diagnostics app](android-card-terminal-diagnostics.md) and
   [Windows bridge](web-pos-card-terminal-bridge.md).
@@ -196,9 +197,9 @@ truncated or empty reply cannot pass as an approval.
 
 This was my first payment integration, and the later projects fixed what it lacked:
 
-- **No automated tests.** It was checked by hand in the app. The diagnostics app and the bridge run
-  the vendor's SDK against a scripted fake terminal (37 and 66 tests), and this plugin would need
-  the same before further changes.
+- **No automated tests.** It was tested by hand, in the app, on the real terminal. The diagnostics
+  app and the bridge run the vendor's SDK against a scripted fake terminal (37 and 66 tests), and
+  this plugin would need the same before further changes.
 - **No "unknown" outcome.** A payment here ends approved or declined. The later projects add an
   *unknown* state for a sale whose outcome cannot be known, which blocks new payments until a
   person checks the terminal.
